@@ -16,6 +16,14 @@ This project demonstrates hands-on experience in cloud infrastructure provisioni
 
 The infrastructure dynamically adjusts its capacity based on CPU utilization to accommodate changes in application workload.
 
+## Application Preview
+
+Local preview of the personalized Flask web application.
+
+![Application Interface](screenshots/application.png)
+
+
+
 ## Project Objectives
 
 - Deploy a Python Flask application on AWS Elastic Beanstalk.
