@@ -1,291 +1,191 @@
+# AWS Elastic Beanstalk | Scalable Web Application
 
-# AWS Elastic Beanstalk — Scalable Web Application
-
-![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-Web_Application-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Linux](https://img.shields.io/badge/Amazon_Linux-2023-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Status](https://img.shields.io/badge/Deployment-Successful-2EA44F?style=for-the-badge)
-![Auto Scaling](https://img.shields.io/badge/Auto_Scaling-Validated-2EA44F?style=for-the-badge)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
 ## Project Overview
 
-A scalable cloud-based web application deployed on AWS Elastic Beanstalk using Python Flask.
-
-This project demonstrates hands-on experience in cloud infrastructure provisioning, application deployment, load balancing, automatic scaling, network configuration, and application health monitoring.
-
-The infrastructure dynamically adjusts its capacity based on CPU utilization to accommodate changes in application workload.
-
-## Application Preview
-
-Local preview of the personalized Flask web application.
-
-![Application Interface](screenshots/application.png)
-
-
+A scalable web application deployment project using AWS Elastic Beanstalk, demonstrating cloud infrastructure provisioning, load balancing, automatic scaling configuration, health monitoring, and automatic instance recovery.
 
 ## Project Objectives
 
-- Deploy a Python Flask application on AWS Elastic Beanstalk.
-- Configure an Application Load Balancer.
-- Implement CPU-based Auto Scaling.
-- Configure IAM roles and network security.
-- Monitor infrastructure and application health.
-- Perform load testing to validate Scale Out and Scale In.
-- Verify application availability and health check responses.
+- Deploy a Python Flask web application.
+- Provision managed AWS infrastructure.
+- Configure Application Load Balancer.
+- Configure CPU-based Auto Scaling policies.
+- Monitor infrastructure using Amazon CloudWatch.
+- Validate application health.
+- Test automatic EC2 instance replacement.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    U[Users] --> ALB[Application Load Balancer]
-
-    subgraph AWS[AWS Cloud - Ohio Region]
-        ALB --> TG[Target Group]
-
-        subgraph ASG[Auto Scaling Group - Min 1 / Max 2]
-            TG --> EC1[EC2 Instance 1 - Flask]
-            TG -. During Scale Out .-> EC2[EC2 Instance 2 - Flask]
-        end
-
-        EB[AWS Elastic Beanstalk] -. Manages .-> ALB
-        EB -. Manages .-> ASG
-
-        EC1 --> CW[Amazon CloudWatch]
-        EC2 --> CW
-        CW -. Scaling Policies .-> ASG
-    end
+    A[Users] --> B[Application Load Balancer]
+    B --> C[EC2 - Flask Application]
+    D[Auto Scaling Group] --> C
+    C --> E[Amazon CloudWatch]
+    E --> D
+    F[AWS Elastic Beanstalk] -. Manages .-> B
+    F -. Manages .-> D
 ```
 
-### Request Flow
+## Technologies
 
-1. Users send HTTP requests to the application.
-2. The Application Load Balancer receives incoming traffic.
-3. Requests are forwarded to registered targets.
-4. Healthy EC2 instances process requests using the Flask application.
-5. CloudWatch monitors CPU utilization.
-6. Auto Scaling adjusts the number of EC2 instances according to the configured scaling policies.
-
-## AWS Services Used
-
-| AWS Service | Purpose |
+| Technology | Purpose |
 |---|---|
 | AWS Elastic Beanstalk | Application deployment and environment management |
-| Amazon EC2 | Application hosting and compute resources |
-| Application Load Balancer | Incoming traffic distribution |
-| EC2 Auto Scaling | Dynamic infrastructure capacity management |
-| Amazon CloudWatch | Resource monitoring and scaling alarms |
-| Amazon VPC | Virtual network infrastructure |
-| AWS IAM | Identity, access, and resource permissions |
+| Amazon EC2 | Application hosting |
+| Application Load Balancer | Traffic distribution |
+| Auto Scaling Group | Capacity management and instance recovery |
+| Amazon CloudWatch | Monitoring and metrics |
+| AWS IAM | Access and permissions management |
+| Python Flask | Web application development |
+| Amazon Linux 2023 | Operating system |
 
-## Technologies and Tools
+## Environment Configuration
 
-- Python 3.11
-- Flask
-- Amazon Linux 2023
-- AWS Management Console
-- Visual Studio Code
-- Windows PowerShell
-- GitHub
-- HTML and CSS
-
-## Infrastructure Configuration
-
-| Component | Configuration |
+| Configuration | Value |
 |---|---|
-| AWS Region | US East (Ohio) - us-east-2 |
+| AWS Region | US East - Ohio (us-east-2) |
+| Environment Type | Load Balanced |
 | Platform | Python 3.11 |
 | Operating System | Amazon Linux 2023 |
-| Environment Tier | Web Server Environment |
-| Environment Type | Load Balanced |
-| Load Balancer | Application Load Balancer |
-| Listener | HTTP - Port 80 |
-| Minimum Capacity | 1 EC2 Instance |
-| Maximum Capacity | 2 EC2 Instances |
-| Initial Desired Capacity | 1 EC2 Instance |
-| Scaling Metric | CPU Utilization |
-| Scale Out Threshold | CPU > 70% |
-| Scale In Threshold | CPU < 30% |
+| Minimum Instances | 1 |
+| Maximum Instances | 2 |
+| Scale-Out CPU Threshold | 70% |
+| Scale-In CPU Threshold | 30% |
 | Health Check Path | /health |
-| Health Check Response | HTTP 200 OK |
+| Protocol | HTTP |
+| Port | 80 |
 
-## Security Configuration
+## Application Preview
 
-The infrastructure uses AWS IAM and network security controls to manage resource permissions and application access.
+The repository contains a personalized portfolio version of the Flask application, tested locally.
 
-- IAM Service Role for Elastic Beanstalk resource management.
-- IAM Instance Profile for EC2 resource permissions.
-- Security Groups for network access control.
-- VPC and subnet configuration.
-- HTTP access through the Application Load Balancer.
-- Application health checks for registered targets.
+![Application Preview](screenshots/application.png)
 
-## Auto Scaling Configuration
+## Deployment and Infrastructure Validation
 
-The application infrastructure was configured to dynamically adjust compute capacity based on CPU utilization.
+### 1. Elastic Beanstalk Environment
 
-### Scale Out
+The environment was successfully deployed and reported a healthy status.
 
-When CPU utilization exceeds the configured upper threshold of 70% and the scaling policy conditions are met, the Auto Scaling Group launches an additional EC2 instance.
+![Environment Health](screenshots/environment-health.png)
 
-### Scale In
+### 2. Application Load Balancer
 
-When CPU utilization falls below the configured lower threshold of 30% and the scaling policy conditions are met, the Auto Scaling Group reduces the number of instances while maintaining the minimum configured capacity.
+An Application Load Balancer was provisioned to distribute incoming traffic.
 
-```mermaid
-flowchart LR
-    A[1 EC2 Instance] --> B[CPU Above 70%]
-    B --> C[Scale Out]
-    C --> D[2 EC2 Instances]
-    D --> E[CPU Below 30%]
-    E --> F[Scale In]
-    F --> G[1 EC2 Instance]
-```
+![Load Balancer](screenshots/load-balancer.png)
 
-## Load Testing and Auto Scaling Validation
+### 3. Target Group Health
 
-Load testing was performed to validate the automatic scaling behavior of the infrastructure.
+The registered EC2 target successfully passed the configured health checks.
 
-The Auto Scaling Group successfully increased its capacity from one EC2 instance to two instances when CPU utilization exceeded the configured threshold.
+![Target Group](screenshots/target-group.png)
 
-After the workload decreased, the infrastructure automatically scaled back to one EC2 instance.
+### 4. Auto Scaling Configuration
 
-| Test Scenario | Expected Behavior | Result |
-|---|---|---|
-| Increased CPU Load | Scale Out from 1 to 2 EC2 instances | Passed |
-| Decreased CPU Load | Scale In from 2 to 1 EC2 instance | Passed |
-| Application Health Check | HTTP 200 OK | Passed |
-| Target Group Health | Healthy | Passed |
-| Application Accessibility | Successful HTTP access | Passed |
+The Auto Scaling Group was configured with a minimum capacity of one instance and a maximum capacity of two instances.
 
-## Application Health Monitoring
+![Auto Scaling](screenshots/auto-scaling.png)
 
-The Flask application provides a dedicated health check endpoint.
+### 5. CloudWatch Monitoring
 
-**Endpoint**
+Amazon CloudWatch was used to monitor CPU utilization and infrastructure performance.
 
-```http
-GET /health
-```
+![CloudWatch](screenshots/cloudwatch.png)
 
-**Expected Response**
+### 6. Scaling Activity
 
-```text
-HTTP 200 OK
+The Auto Scaling activity history confirmed successful initial instance provisioning.
 
-OK
-```
+![Scaling Activity](screenshots/scaling-activity.png)
 
-The Application Load Balancer uses this endpoint to evaluate the health of registered EC2 targets.
+### 7. Application Health Check
 
-Amazon CloudWatch monitors infrastructure metrics and supports the configured Auto Scaling policies.
+The application health endpoint successfully returned HTTP 200 OK.
 
-## Project Structure
+![Health Check](screenshots/health-check.png)
 
-```text
-Aws-Elastic-beanstalk/
-├── application.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+## Self-Healing Validation
+
+A manual EC2 termination test was performed to validate automatic instance replacement.
+
+The Auto Scaling Group detected the unavailable instance and automatically launched a replacement without manual provisioning.
+
+| Test | Result |
+|---|---|
+| Manual EC2 Termination | Successful |
+| Automatic Failure Detection | Successful |
+| Replacement Instance Launch | Successful |
+| Automatic Instance Replacement | Verified |
+
+![Self-Healing Validation](screenshots/self-healing.png)
+
+This demonstrates the environment's self-healing capabilities and automated infrastructure recovery.
 
 ## Run Locally
 
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/Fai-Dev1/Aws-Elastic-beanstalk.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd Aws-Elastic-beanstalk
 ```
 
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Start the Flask application
+Run the application:
 
 ```bash
 python application.py
 ```
 
-### 5. Access the application
+Open:
 
-```text
-http://localhost:5000
-```
+- Application: http://localhost:5000
+- Health Check: http://localhost:5000/health
 
-### 6. Verify the health endpoint
+## Project Outcomes
 
-```text
-http://localhost:5000/health
-```
-
-## Implementation Results
-
-- Successfully deployed a Python Flask application on AWS Elastic Beanstalk.
-- Configured an Application Load Balancer.
-- Configured EC2 Auto Scaling with minimum and maximum capacity limits.
-- Successfully performed load testing.
-- Validated automatic Scale Out and Scale In.
-- Confirmed dynamic capacity adjustment from one to two EC2 instances and back to one.
-- Verified healthy load balancer targets.
-- Verified successful HTTP 200 health check responses.
-- Configured CloudWatch monitoring and scaling alarms.
-- Implemented IAM-based resource permissions.
-
-## Key Skills Demonstrated
-
-- Cloud Infrastructure
-- AWS Application Deployment
-- Infrastructure Scalability
-- Elasticity
-- Load Balancing
-- Auto Scaling
-- Cloud Monitoring
-- Network Security
-- Identity and Access Management
-- Load Testing
-- Application Health Monitoring
-- Cloud Troubleshooting
+- Successful cloud application deployment.
+- Managed infrastructure provisioning.
+- Application Load Balancer configuration.
+- CPU-based Auto Scaling configuration.
+- Infrastructure and application health monitoring.
+- Verified automatic EC2 instance replacement.
 
 ## Future Improvements
 
+- Document CPU-based scale-out and scale-in under sustained load.
+- Verify application availability after instance replacement.
 - Configure HTTPS using AWS Certificate Manager.
-- Deploy application instances in private subnets.
-- Implement a CI/CD pipeline for automated deployments.
-- Enable centralized application logging.
-- Implement Infrastructure as Code using Terraform.
-- Improve application-level redundancy across Availability Zones.
+- Implement CI/CD automation.
+- Improve network security using private subnets.
+- Automate infrastructure provisioning using Terraform.
 
 ## References
 
 - [AWS Skill Builder](https://skillbuilder.aws/)
 - [AWS Elastic Beanstalk Documentation](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html)
-- [Amazon EC2 Auto Scaling Documentation](https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html)
-- [Amazon CloudWatch Documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
-
----
 
 ## Author
 
-### Fai Alharbi
+**Fai Alharbi**
 
-Cloud & DevOps Engineering
+Cloud & DevOps Enthusiast
 
-Personal portfolio implementation based on hands-on AWS training.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Fai_Alharbi-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/engfai/)
-
-[![GitHub](https://img.shields.io/badge/GitHub-Fai--Dev1-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Fai-Dev1)
+[GitHub](https://github.com/Fai-Dev1)
 
 ---
 
-Built with Python Flask and deployed on AWS.
+Developed as part of a hands-on AWS cloud training project, with a personalized application version for my professional portfolio.
+
